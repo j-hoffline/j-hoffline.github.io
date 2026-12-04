@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.next-dev/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+.env*
+.preview/
+.claude/settings.local.json

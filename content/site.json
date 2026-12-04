@@ -1,0 +1,11 @@
+{
+  "name": "Jonathan Hoff",
+  "tagline": "UX/UI designer making complex, data-rich products easier to use through user research, design systems and AI.",
+  "url": "https://www.jhoffline.studio",
+  "social": [
+    { "label": "LinkedIn", "icon": "linkedin", "href": "https://www.linkedin.com/in/jonathan-hoff22/" },
+    { "label": "GitHub", "icon": "github", "href": "https://github.com/j-hoffline" },
+    { "label": "Medium", "icon": "medium", "href": "https://medium.com/@j-hoffline" },
+    { "label": "Behance", "icon": "behance", "href": "https://www.behance.net/jonhoff" }
+  ]
+}
