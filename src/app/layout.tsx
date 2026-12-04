@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import BackToTop from "@/components/BackToTop";
 import { getCaseStudies, getSite } from "@/lib/content";
 import "./globals.css";
 
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav site={site} projects={projects} />
         <main id="main">{children}</main>
         <Footer site={site} />
+        <BackToTop />
       </body>
     </html>
   );

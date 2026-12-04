@@ -12,6 +12,9 @@ export type WorkItem = Omit<CaseStudy, "body">;
 
 const PARAM = "skill";
 
+/** Shown under the ❑ on a card for a project that's listed without a case study (page: false). */
+const UNAVAILABLE = "Not currently available";
+
 /**
  * Recent work + More projects, with skill filters above them.
  * No filter: the usual layout. A filter picked: every matching project in one
@@ -114,10 +117,13 @@ function GridCard({ work, active, index }: { work: WorkItem; active: string; ind
   const inner = (
     <>
       {media ? (
-        <CardMedia className="grid-img" src={media} alt={work.coverAlt} />
+        <CardMedia className="grid-img" src={media} alt={work.coverAlt} portrait={work.cardPortrait} />
       ) : (
-        <div className="grid-img grid-img-empty" aria-hidden="true">
-          <span className="glyph">❑</span>
+        <div className="grid-img grid-img-empty">
+          <span className="glyph" aria-hidden="true">
+            ❑
+          </span>
+          {!work.page && <span className="grid-img-note">{UNAVAILABLE}</span>}
         </div>
       )}
       <div className="grid-body">

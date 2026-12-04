@@ -1,7 +1,8 @@
-import type { CaseStudy } from "@/lib/content";
+import { getHome, type CaseStudy } from "@/lib/content";
 import { renderInline, splitSections } from "@/lib/markdown";
 import Media from "./Media";
 import MoreWork from "./MoreWork";
+import ThemeToggle from "./ThemeToggle";
 import type { WorkItem } from "./WorkFilter";
 
 /**
@@ -10,6 +11,8 @@ import type { WorkItem } from "./WorkFilter";
  */
 export default function CaseStudyView({ work, more }: { work: CaseStudy; more: WorkItem[] }) {
   const { intro, sections } = splitSections(work.body);
+  // The same ❍ theme switch as the home hero (introGlyph in content/home.md).
+  const glyph = getHome().introGlyph;
   const meta = [
     ["Role", work.role],
     ["Company", work.company],
@@ -20,6 +23,11 @@ export default function CaseStudyView({ work, more }: { work: CaseStudy; more: W
   return (
     <article className="case">
       <header className="case-hero wrap">
+        {glyph && (
+          <p className="glyph glyph-xl">
+            <ThemeToggle glyph={glyph} />
+          </p>
+        )}
         <h1>{work.headline}</h1>
         {work.subtitle && <p className="lede">{work.subtitle}</p>}
         {work.tags.length > 0 && <p className="tags">{work.tags.join(" • ")}</p>}

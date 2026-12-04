@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import ThemeToggle from "@/components/ThemeToggle";
 import WorkFilter from "@/components/WorkFilter";
 import { getCaseStudies, getHome } from "@/lib/content";
 import { renderInline } from "@/lib/markdown";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   const home = getHome();

@@ -1,89 +1,65 @@
 ---
-title: "Designing and building Secondary Manager, cutting alert-to-fix from 5 clicks to 2"
+title: "Building Secondary Manager, putting every alert one click from its fix"
 headline: "Designing a modern web desk for mortgage secondary marketing"
 path: /work/secondary-manager
-subtitle: "I designed and built Secondary Manager, a web app that moves secondary marketing desks off legacy software and onto one calm, readable workspace."
+subtitle: "I designed and built Secondary Manager, a web app that moves secondary marketing desks off dense, dated screens and onto one comprehensive, readable workspace."
 tags: [Product Strategy, Data Visualization, Front-end Development]
-role: "UX Engineer (confirm)"
-company: "Blue Loans (confirm)"
-timeline: "(confirm)"
+role: "UX Engineer"
+company: "Blue Loans"
+timeline: "August 2022 - September 2024"
 year: 2024
-order: 13
-# Draft: visible with `npm run dev`, left out of the live site until you set this to false.
-draft: true
-tldr: "Secondary desks run on dense, dated tools that make experts dig for the one number they need. I designed the app as a *working desk*: every page answers where we stand, what changed and what needs doing, in a sentence before any chart. I built it in React so the design shipped as running code across all 15 pages."
+order: 12
+card: /images/secmgr-home.webp
 ---
 
 ## Background & Problem
 
-An originator lends money, then sells the loan. Between the rate lock and the sale, rates move and the loan can lose value. The secondary desk lives in that gap, and every morning it needs to know how exposed the pipeline is and what needs action today.
+Secondary marketing desks need to answer one question: What needs action today?
 
-Legacy desk software holds the data but makes people dig for it. Users of Encompass, the market's leading platform, rate it 3.6 of 5 for ease of use on [Capterra](https://www.capterra.com/p/37038/Encompass360/reviews/), citing slowness, an "outdated User Interface" and lost unsaved work. Five traps shaped the brief:
+The desk's existing tools buried that answer, used red for both "short" and "error", and lacked quality-of-life features for data entry.
 
-- **No hierarchy:** the hedge position sits beside minor figures at the same weight.
-- **Clipped figures:** seven-figure values and long alerts get cut off.
-- **Color with two meanings:** red marks both "short" and "error".
-- **Risky uploads:** files send the moment they are picked, with no check.
-- **Blocking waits:** slow loads freeze the screen behind a dialog.
+How could we prioritize important information and build confidence in decision-making?
 
 ## Results
 
 ```stats
-5x | faster to answer "where do we stand?", about 40 s down to 8 s (confirm)
-60% | less morning time rebuilding views in Excel (confirm)
-2 clicks | from an alert to fixing it, down from 5
+1 | click from an alert to the page that fixes it
+15 | pages built on one shared component kit
+Acquired | the company and product by our main competitor
 ```
 
-All 15 pages shipped in one consistent system, with a demo that runs on a single command.
+## One question per page
 
-## Planning & Research
+I started by mapping the platform's 15 pages to the desk's work. They fell into five stages of a loan's life: bring in data, price and lock, hedge, sell, and review results. I grouped the navigation by those stages instead of one flat list.
 
-The desk is small, expert and in the app all day, so density and speed mattered more than onboarding. I mapped every page to a stage of the loan's life and talked with the people who live in it.
+Three learnings about the user's work shaped the design:
 
-| Who | What they do | What they need |
-| --- | --- | --- |
-| Secondary marketing manager | Owns hedge strategy and loan sales | The position and what changed, in one glance |
-| Hedge analyst | Enters trades, runs rate shocks, slots loans | Dense tables, fast filters, no lost place |
-| Operations (confirm) | Uploads files, exports to the LOS | Certainty a file went where it should |
+- The position is central, and is shown across the Home, Hedging and Rate Shock pages
+- Tables are often just the starting point. Clear and intuitive linking provides context when the user needs it inside of a side panel, instead of opening in a new page
+- Review and documentation are critical for tracking and making financial decisions, both of which are built into the platform's functionality
 
-### What we learned
+## A desk that's plain to read
 
-- **The morning read is the job.** People open Home to answer three questions, so Home is built around exactly those.
-- **Direction matters more than size.** Being $2.4m short after being $1.7m long is the story.
-- **Uploads cause anxiety.** "I upload, refresh, and then call IT to ask if it worked." (confirm quote)
-- **Specialists scan, they don't read.** Tables need aligned numerals and no sideways scrolling.
+Encompass, a Blue Loans competitor, covers the whole loan life cycle, and Optimal Blue and MCT go deep on hedging analytics. Their users rate Encompass 3.6 of 5 for ease of use on [Capterra](https://www.capterra.com/p/37038/Encompass360/reviews/), citing slowness and an "outdated User Interface".
 
-## Product Strategy
-
-Secondary Manager doesn't try to beat its rivals on breadth. Encompass covers the whole loan life cycle; Optimal Blue and MCT go deep on hedging and trading. The gap is a desk that is plain to read and safe to operate.
-
-| | Encompass | Optimal Blue / MCT | Secondary Manager |
-| --- | --- | --- | --- |
-| Focus | Whole loan life cycle | Hedging, trading, pricing | The desk's daily workflow |
-| Hedge position | Not in its trade docs | Deep analytics, AI explanations | A sentence and a ruler on Home |
-| Experience | Slow, dated UI | Broad feature sets | One answer per page, checked uploads |
-| Where they win | System of record | Analytics depth, services | Clarity and speed to read |
-
-**The bet:** sit beside an LOS, not replace it, which is why LOS export is a core flow (confirm).
-
-## Designing Outcomes
-
-The guiding idea was **a working desk**: the position up on one screen, the morning's files in a tray, today's to-dos on a pad. Home is the desk surface, details open in a side panel like pulling a folder, and every alert opens the page that fixes it.
+Secondary Manager sits beside those systems instead of replacing them. It competes on being clear and safe to operate, which is why export to the loan origination system (LOS) is a core flow.
 
 ```dodont
-+ State the answer in a sentence before any chart
++ State the answer plainly, in a sentence before any chart
 + Give each color one fixed meaning
 + Check every file before anything is sent
-- Make experts read nine equal cards to find it
-- Use red for both "short" and "error"
-- Send on pick and hope
+- Give every figure the same weight, burying important info
+- Use red for both "short" and "error," making info unclear at a glance
+- Send a file the moment it's picked, letting a wrong file reach the reports
 ```
 
-## The Design
+## Designing each page around one answer
 
-### Home: the position as a sentence
+### Home
 
-Home leads with **"$2.4m short. Moved $4.1m since Nov 25, crossing from long to short."** A ruler places today and the previous run on one scale, and a *Needs attention* list links each alert to the page that fixes it.
+![The Home page](/images/secmgr-home.webp "“$2.4m short” leads, with a ruler and a Needs attention list that links each alert to its fix")
+
+Home answers three questions in order: where do we stand, what changed and what needs attention. The sentence "Moved $4.1m since Nov 25, crossing from long to short" tells the story a number alone can't.
 
 ```decision
 Decision: Write the answer as a sentence
@@ -91,9 +67,11 @@ Benefit: Read in one glance
 Cost: Copy maintained alongside data
 ```
 
-### Color & type: a ledger, not a terminal
+### Hedging
 
-Blue means loans and long; amber means trades and short. Red and green are kept for good and bad only, and the sign is always printed.
+![The Hedging page](/images/secmgr-hedging.webp "Every hedge group sits on one shared scale, so the biggest exposure stands out before any table")
+
+Blue means loans and long; amber means trades and short. Red and green are kept for good and bad, because being short isn't an error. The sign is always printed, so color is never the only cue.
 
 ```decision
 Decision: Blue / amber, not green / red
@@ -101,9 +79,11 @@ Benefit: Readable for color-blind users
 Cost: Breaks trading-floor habit
 ```
 
-### File upload: drop, review, then send
+### File upload
 
-One drop zone matches files to sources by name. Wrong types, empty files and unmatched sources are caught first, and the pipeline file goes last because it regenerates every report.
+![File upload review step](/images/secmgr-upload-review.webp "Files are matched to a source by name, and can be changed or removed before anything is sent")
+
+One drop zone takes every upload. Wrong types, empty files and unmatched sources are caught first. The pipeline file always goes last, because it regenerates every report.
 
 ```decision
 Decision: Review before sending
@@ -111,9 +91,12 @@ Benefit: No bad file reaches reports
 Cost: One extra click
 ```
 
-### Slotting & export: say it, show it, confirm it
+### Slotting
 
-Three numbered steps: choose a commitment, choose loans, export. A fill bar turns red with the overage in words, and the export reviews loans and totals before sending.
+![Slotting as three numbered steps](/images/secmgr-slotting-steps.webp "Three numbered steps, with a fill bar showing how much of the commitment is used")
+![Export review](/images/secmgr-export-review.webp "The review names the loans, commitment and total before anything goes to the LOS")
+
+A plain "Are you sure?" doesn't say what will be sent. The review lists exactly what will change.
 
 ```decision
 Decision: No Cancel while sending
@@ -121,23 +104,8 @@ Benefit: Honest about a final request
 Cost: Users must wait it out
 ```
 
-## Building It
+## Building it in code
 
-I built the design directly in React instead of handing off files. A small shared kit carries the direction, so every page inherits the ledger table, charts, side panel and loading states.
+I built and iterated on the design directly in code. A small design system and code components make it so every page inherits the same table, ruler, charts and side panel.
 
-- **Demo mode as a design tool:** a mock server with generated loans and trades let the app run on realistic data, and blocks any request to production.
-- **Bugs only real code finds:** edited trade dates were silently lost, and uploads posted to the live server from a developer's machine.
-
-## Next Steps & Reflection
-
-For an expert tool, the design is mostly visual and should read at a glance. Plain-sentence answers and clear hierarchy did more than any chart.
-
-```dodont
-labels: What worked | What I'd change
-+ Building the direction on Home first
-+ Designing in code, which caught real bugs
-+ Listing cuts openly
-- Keep the column filter and resize menus experts rely on
-- Fix three tables that still scroll at 1024px
-- Add Command-K to jump to any loan
-```
+I also built the Node API that handles data calls from the React front end and connects to the Azure and SQL back end. 

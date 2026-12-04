@@ -230,7 +230,10 @@ html.menu-open { overflow: hidden; }
 /* The footer ❑ is a theme switch too: pressed, it sinks into its own shadow like a key and eases
    back out (motion in PushThemeToggle.tsx). Its own layer keeps the glyph from snapping between pixels. */
 .push-toggle > span { display: inline-block; will-change: transform; backface-visibility: hidden; }
-.hero .glyph-xl { text-align: right; font-size: clamp(48px, 7.4vw, 110px); margin: 0 0 clamp(40px, 10vw, 150px); }
+:is(.hero, .case-hero) .glyph-xl { text-align: right; font-size: clamp(48px, 7.4vw, 110px); }
+.hero .glyph-xl { margin: 0 0 clamp(40px, 10vw, 150px); }
+/* Case studies: the same ❍ switch, top right, with less room under it so the headline stays near the top. */
+.case-hero .glyph-xl { margin: 0 0 clamp(8px, 2vw, 28px); }
 .lede { font-size: 19px; color: var(--muted); max-width: 60ch; }
 .hero-sub { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.6; margin: clamp(20px, 2.4vw, 32px) 0 0; }
 .block { padding-top: var(--space-section); }
@@ -252,6 +255,8 @@ html.menu-open { overflow: hidden; }
 .card-media { position: relative; z-index: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); aspect-ratio: 4 / 3; min-height: 0; padding: 6%; background: var(--frame); border: 1px solid var(--line); border-radius: var(--radius);
   --s1: var(--accent-1); --s2: var(--accent-2); --s3: var(--accent-3); }
 .card-media > img, .card-media > video { display: block; position: relative; width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; object-fit: cover; border-radius: 4px; background: var(--bg); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease; }
+/* Portrait media (a phone screenshot): shown whole at the frame's full height, centred, so it reads as a phone screen. */
+.card-media[data-portrait] > img, .card-media[data-portrait] > video { width: auto; max-width: 100%; justify-self: center; object-fit: contain; border-radius: 10px; }
 /* On hover the media lifts a little, with a soft shadow under it. */
 :is(.card:hover, .card:focus-within, .grid-card > a:hover, .grid-card > a:focus-visible) .card-media > :is(img, video) { transform: translateY(-3px); box-shadow: var(--shadow-raise); }
 .card-shape { position: absolute; z-index: -1; pointer-events: none; width: var(--w); aspect-ratio: var(--ar, 1); left: var(--x); top: var(--y); border-radius: var(--r, 50%); background: var(--c);
@@ -284,6 +289,10 @@ html.menu-open { overflow: hidden; }
 :is(.card, .grid-card):nth-child(4n + 4) .card-shape-1 { --w: 22%; --x: 8%; --y: 9%; --to: translate(-38%, -44%) scale(1); }
 :is(.card, .grid-card):nth-child(4n + 4) .card-shape-2 { --w: 10%; --x: 22%; --y: 74%; --to: translate(-15%, 85%) scale(1); }
 :is(.card, .grid-card):nth-child(4n + 4) .card-shape-3 { --w: 15%; --x: 78%; --y: 56%; --r: 26%; --to: translate(62%, 18%) rotate(24deg) scale(1); }
+/* Portrait cards (phone screenshots) leave room beside the media, so the shapes would show at rest.
+   There they start hidden and fade in as they slide out (longhands, so the per-shape delays above still apply). */
+.card-media[data-portrait] .card-shape { opacity: 0; transition-property: transform, opacity; transition-duration: 0.22s, 0.18s; transition-timing-function: cubic-bezier(0.5, 0, 0.75, 0), ease; }
+:is(.card:hover, .card:focus-within, .grid-card > a:hover, .grid-card > a:focus-visible) .card-media[data-portrait] .card-shape { opacity: 1; transition-duration: 0.42s, 0.3s; transition-timing-function: cubic-bezier(0.34, 1.7, 0.5, 1), ease; }
 @media (prefers-reduced-motion: reduce) { .card-shape, :is(.card, .grid-card) .card-shape { transition: none !important; } }
 .card-body { padding: 20px 0 0; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .card h3 { font-family: var(--font); font-weight: 500; font-size: clamp(20px, 1.7vw, 25px); line-height: 1.35; letter-spacing: 0; margin: 0; }
@@ -322,6 +331,10 @@ html.menu-open { overflow: hidden; }
 .grid-card > a, .grid-static { display: flex; flex-direction: column; height: 100%; text-decoration: none; }
 .grid-img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; border-radius: var(--radius); background: var(--panel); }
 .grid-img-empty { display: grid; place-items: center; border: 1px solid var(--line); color: var(--line); font-size: 72px; transition: color 0.25s ease; }
+/* A project listed without a case study: a short note under the ❑ */
+.grid-img-empty:has(.grid-img-note) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.grid-img-empty .glyph { line-height: 1; }
+.grid-img-note { font-size: 13px; line-height: 1.4; letter-spacing: 0.02em; color: var(--muted); text-align: center; padding: 0 16px; }
 .grid-card > a:hover .grid-img-empty, .grid-card > a:focus-visible .grid-img-empty { color: var(--placeholder-hi); }
 .grid-body { display: flex; flex-direction: column; gap: 12px; padding: 18px 0 0; flex: 1; }
 .grid-body h3 { font-family: var(--font); font-weight: 500; font-size: 19px; line-height: 1.4; letter-spacing: 0; margin: 0; }
@@ -343,7 +356,7 @@ html.menu-open { overflow: hidden; }
 /* =========================================================================
    CASE STUDY TEMPLATE
    ========================================================================= */
-.case-hero { padding-top: clamp(48px, 8vw, 112px); }
+.case-hero { padding-top: clamp(32px, 5vw, 72px); }
 .case-hero h1 { font-size: var(--size-h1); max-width: 20ch; margin: 0 0 24px; line-height: 1.06; }
 .case-hero .lede { font-size: clamp(19px, 1.5vw, 22px); }
 .case-hero .tags { margin-bottom: 28px; }
@@ -386,6 +399,40 @@ html.menu-open { overflow: hidden; }
   .gallery { align-items: center; }
   .gallery figure { max-width: calc(80vh * var(--ar, 1)); }
 }
+
+/* ```scroll: a full-page screenshot in a fixed-height frame; the reader scrolls inside it */
+.scroll-frame-view { height: min(75vh, 720px); overflow-y: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.prose .scroll-frame { margin: 64px 40px 40px; }
+/* Phones: the mobile screenshot fills the screen width, so give it extra room to stand apart from the images around it */
+@media (max-width: 759px) { .prose .scroll-frame { margin: 72px 24px 48px; } }
+.scroll-hint { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+.scroll-hint svg { flex: none; }
+.scroll-frame-view:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.prose .scroll-frame-view img { display: block; width: 100%; height: auto; max-height: none; border-radius: 0; margin: 0; }
+
+/* ```ia: an information-architecture tree. A root box, then a spine down the left with one
+   card per group; each card lists its items as chips. --ia-join is where a card's connector meets it. */
+.ia { margin: 40px 0; --ia-join: 26px; }
+.ia-root { display: flex; width: fit-content; flex-direction: column; gap: 2px; padding: 12px 18px; border: 1px solid var(--ink); border-radius: var(--radius); }
+.ia-root-name { font-weight: 500; color: var(--ink); line-height: 1.3; }
+.ia-root-note { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.ia-dims { position: relative; list-style: none; margin: 0 0 0 24px; padding: 16px 0 0; }
+.ia-dims::before { content: ""; position: absolute; left: 0; top: 0; height: 16px; border-left: 1px solid var(--line); }
+.prose .ia-dim { position: relative; margin: 0; padding: 0 0 12px 28px; }
+.ia-dim::before { content: ""; position: absolute; left: 0; top: var(--ia-join); width: 28px; border-top: 1px solid var(--line); }
+.ia-dim::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px solid var(--line); }
+.prose .ia-dim:last-child { padding-bottom: 0; }
+.ia-dim:last-child::after { bottom: auto; height: var(--ia-join); }
+.ia-card { padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.prose .ia-dim-h { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; flex-wrap: wrap; margin: 0 0 10px; font-size: 15px; font-weight: 500; line-height: 1.45; color: var(--ink); }
+.ia-count { font-size: 13px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prose .ia-items { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.prose .ia-items li { display: inline-flex; align-items: center; gap: 5px; margin: 0; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.prose .ia-items li.has-map { border-color: var(--ink); color: var(--ink); }
+.ia-pin { flex: none; }
+.ia figcaption { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 16px; }
+@media (max-width: 759px) { .ia-dims { margin-left: 16px; } .prose .ia-dim { padding-left: 18px; } .ia-dim::before { width: 18px; } .ia-card { padding: 12px 12px 14px; } }
+.ia-legend { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
 
 /* ```logos: partner logos at one shared height, in a row on every screen size */
 .logos { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 28px clamp(32px, 6vw, 72px); margin: 32px 0; }
@@ -457,4 +504,33 @@ html.menu-open { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+}
+
+/* =========================================================================
+   BACK TO TOP (BackToTop.tsx)
+   The menu button's ring icon, with an up arrow. Fixed in the bottom-right, centred in
+   the page's right margin so it stays clear of the content column on wide screens.
+   Shown only while the header is out of view and the footer isn't in view yet.
+   Sits below the mobile menu panel (z-index 50), so an open menu covers it.
+   ========================================================================= */
+.to-top {
+  --size: 44px;
+  position: fixed; z-index: 40;
+  right: max(12px, calc((max(100vw - var(--max), 0px) / 2 + var(--gutter) - var(--size)) / 2));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: var(--size); height: var(--size); padding: 0;
+  display: grid; place-items: center;
+  background: var(--bg); color: var(--ink); border: 0; border-radius: 50%; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.25s, color 0.15s;
+}
+.to-top[data-shown="true"] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.to-top svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.to-top-arrow { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+.to-top:hover { color: var(--ink-hi); }
+.to-top:hover .to-top-arrow { transform: translateY(-1.5px); }
+@media (prefers-reduced-motion: reduce) {
+  .to-top, .to-top-arrow { transition: opacity 0.2s ease, visibility 0s linear 0.2s, color 0.15s; transform: none !important; }
+  .to-top[data-shown="true"] { transition-delay: 0s; }
 }

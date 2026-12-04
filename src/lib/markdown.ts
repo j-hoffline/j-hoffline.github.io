@@ -8,6 +8,8 @@ import { mediaSize } from "./media-size";
  * ```stats              one callout per line:  figure | description
  * ```dodont             "+ " lines go in Do, "- " lines go in Don't
  * ```decision           Decision: … / Benefit: … / Cost: …   (a tradeoff row)
+ * ```ia                 an information-architecture tree: a root, "# group" lines, "- item" lines
+ * ```scroll             path | caption, optional "mobile: path"   (a tall screenshot in a frame you scroll inside)
  *
  * An image with a title becomes a figure with a caption:
  * ![alt text](/images/foo.png "Caption shown under the image")
@@ -93,10 +95,67 @@ function logos(text: string) {
   return `<div class="logos">${items.join("")}</div>`;
 }
 
+/**
+ * ```scroll: "path | caption", plus an optional "mobile: path" line.
+ * A full-page screenshot in a fixed-height frame you scroll inside, with a small "scroll" hint above it.
+ * With a mobile path, phones (below 760px) get the mobile screenshot instead.
+ */
+function scroll(text: string) {
+  const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+  const mobileLine = lines.find((l) => /^mobile:/i.test(l));
+  const mobile = mobileLine?.replace(/^mobile:/i, "").trim();
+  const [src, ...rest] = (lines.find((l) => l !== mobileLine) ?? "").split("|");
+  const caption = rest.join("|").trim();
+  const href = src.trim();
+  const img = `<img src="${esc(href)}" alt="${esc(caption)}"${sizeAttrs(href)} loading="lazy" />`;
+  const pic = mobile ? `<picture><source media="(max-width: 759px)" srcset="${esc(mobile)}"${sizeAttrs(mobile)} />${img}</picture>` : img;
+  const icon = `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.5v2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+  return `<figure class="scroll-frame"><p class="scroll-hint">${icon}Scroll inside screenshot to see the full page</p><div class="scroll-frame-view" tabindex="0" role="region" aria-label="${esc(caption || "Full page")}, scrollable">${pic}</div>${caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}</figure>`;
+}
+
+const PIN = `<svg class="ia-pin" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M6 11s4-3.6 4-6.6A4 4 0 0 0 2 4.4C2 7.4 6 11 6 11Z" fill="currentColor"/><circle cx="6" cy="4.5" r="1.4" fill="var(--bg)"/></svg>`;
+
+/**
+ * ```ia: a site's information architecture as a tree.
+ *   Root name | note            (first line, e.g. "Police Data | 7 dimensions, 25 measures")
+ *   # Group                     (a branch)
+ *   - Item                      (a leaf in the branch above; end with "(map)" to mark it with a map pin)
+ *   caption: Caption text       (optional)
+ */
+function ia(text: string) {
+  const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+  const caption = lines.find((l) => /^caption:/i.test(l))?.replace(/^caption:/i, "").trim();
+  const [rootName, ...rootNote] = (lines.find((l) => !/^(#|-|caption:)/i.test(l)) ?? "").split("|");
+  const groups: { name: string; items: { name: string; map: boolean }[] }[] = [];
+  for (const l of lines) {
+    if (l.startsWith("#")) groups.push({ name: l.replace(/^#+/, "").trim(), items: [] });
+    else if (l.startsWith("-") && groups.length) {
+      const name = l.slice(1).trim();
+      const map = /\(map\)$/i.test(name);
+      groups[groups.length - 1].items.push({ name: name.replace(/\(map\)$/i, "").trim(), map });
+    }
+  }
+  const anyMap = groups.some((g) => g.items.some((i) => i.map));
+  const dims = groups
+    .map((g) => {
+      const items = g.items
+        .map((i) => `<li${i.map ? ' class="has-map"' : ""}>${i.map ? PIN : ""}${inline(i.name)}${i.map ? '<span class="sr-only"> (has a map view)</span>' : ""}</li>`)
+        .join("");
+      const n = g.items.length;
+      return `<li class="ia-dim"><div class="ia-card"><p class="ia-dim-h"><span>${inline(g.name)}</span><span class="ia-count">${n} ${n === 1 ? "measure" : "measures"}</span></p><ul class="ia-items">${items}</ul></div></li>`;
+    })
+    .join("");
+  const legend = anyMap ? `<span class="ia-legend">${PIN}Has a “See Data on a Map” link</span>` : "";
+  const cap = caption || legend ? `<figcaption>${legend}${caption ? esc(caption) : ""}</figcaption>` : "";
+  return `<figure class="ia"><div class="ia-root"><span class="ia-root-name">${inline(rootName)}</span>${rootNote.length ? `<span class="ia-root-note">${inline(rootNote.join("|"))}</span>` : ""}</div><ol class="ia-dims">${dims}</ol>${cap}</figure>`;
+}
+
 md.use({
   renderer: {
     code({ text, lang }) {
       if (lang === "logos") return logos(text);
+      if (lang === "scroll") return scroll(text);
+      if (lang === "ia") return ia(text);
       if (lang === "stats") return stats(text);
       if (lang === "dodont") return dodont(text);
       if (lang === "decision") return decision(text);

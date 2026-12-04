@@ -8,7 +8,7 @@ export function FeaturedCard({ work }: { work: Omit<CaseStudy, "body"> }) {
   const media = work.card ?? work.cover;
   return (
     <article className="card">
-      {media && <CardMedia className="card-img" src={media} alt={work.coverAlt} />}
+      {media && <CardMedia className="card-img" src={media} alt={work.coverAlt} portrait={work.cardPortrait} />}
       <div className="card-body">
         <h3>{work.title}</h3>
         <p className="tags">{work.tags.join(" • ")}</p>

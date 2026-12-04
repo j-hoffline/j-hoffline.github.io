@@ -23,7 +23,7 @@ How could we provide a faster, more intuitive experience for users to find the d
 ## Results
 
 ```stats
-3x | increase in engaged users and time on the platform
+3x | increase in number of engaged users and time on the platform
 85% | reduction in average data-retrieval task time
 1.5x | increase in engagement time on the data explorer page
 ```
@@ -41,7 +41,7 @@ I created a prototype in Figma Make and demoed it for the organization.
 
 My pitch was selected as the organization's submission. I worked with our Development team and a PM to write the proposal and define the scope, using findings from past usability studies as the evidence of need.
 
-The grant provided $100,000 in project funding, cloud credits and access to the large language models behind the feature. Responsible AI use was a core requirement. Throughout the project, we met regularly with Microsoft to review implementation progress, user adoption and impact, the results shown above.
+The grant provided $100,000 in project funding, cloud credits and access to the large language models behind the feature. Responsible AI use was a core requirement. Throughout the project, we met regularly with Microsoft to review implementation progress, user adoption and impact, the results of which are shown above.
 
 ```logos
 /images/mfj-logo-white.webp | Measures for Justice
@@ -50,30 +50,25 @@ The grant provided $100,000 in project funding, cloud credits and access to the 
 
 ## Planning & Research
 
-
-I learned from previous research studies that people struggled to find the data they were looking for. 
-
-When the organization gained access to AI tooling, a new fix became possible: let people ask questions in their own words.
-
-Before designing, I ran a survey on how people already use AI, how much they trust it and how reliable they find it. The results validated the use of AI and the chosen design direction.
+Before designing, I ran a survey on how our users are using AI, how much they trust it and how reliable they find it. The results validated using AI and the chosen design direction.
 
 ```stats
 90% | of respondents use AI daily and are comfortable using AI tools
-4-5 / 5 | is how users rated AI's ability to reliably complete a requested task
+4-5 / 5 | is how respondents rated general AI tools' ability to reliably assist with tasks
 Highly Likely | is how most people rated their willingness to use an AI feature
 ```
 
 ## Designing an AI that Stays Neutral
 
-Measures for Justice is neutral and non-partisan, and its AI had to be too. To meet the grant's responsible AI requirement, I worked with my team to define how the AI should behave: what it should always do, and what it must never do.
+Measures for Justice is neutral and non-partisan, and its AI had to be too. To meet the grant's responsible AI requirement while also staying true to the organization's mission, I worked with my team to define how the AI should behave: what it should always do, and what it must never do.
 
 ```dodont
-+ Answer natural questions
-+ Be clear about how data is used
++ Reliably answer questions
++ Be clear about why data is being recommended
 + Say plainly when it can't answer
 - Respond to harmful requests
-- Answer irrelevant questions with confidence
-- Give answers people can't verify
+- Provide unvetted data
+- Give opinions or unverifiable answers
 ```
 
 ![Ranking matrix from the outcomes workshop](/images/ai-search-brainstorm---outcomes.webp "Ranking the outcomes the feature should and shouldn't deliver")
@@ -86,22 +81,22 @@ Measures for Justice is neutral and non-partisan, and its AI had to be too. To m
 
 ### Placement
 
-The assistant sits on the home and explorer pages, where testing showed people had the most questions and difficulty navigating.
+The navigator sits on the home and explorer pages, to catch users early on and deep into their time with the site's data. 
 
 ### Design
 
-It's labeled as AI and as a beta, and it keeps a history of past questions.
+The feature clearly labels its use of AI and as a beta to help set user expectations. The feature also keeps a history of a user's past questions to allow them to retrace their thinking.
 
 ### Deep data, without the learning curve
 
-Answers return filtered links to comparable data, so people land on the exact view they need.
+Answers returned by the navigator can come pre-filtered, so people land on the exact view they need.
 
-That was by design. We wanted more people to reach pages deep in the site, and to use the filter and comparison controls without learning them first. Asking a question does that work for them.
+We wanted more people to reach and spend time on pages deep in the site, and to use the filter and comparison controls without having to find them first. Simply asking a question does that work for them.
 
 ```decision
 Decision: Answer with links to filtered views, not text summaries
 Benefit: People reach deep pages with the data already filtered
-Cost: People don't learn the filter controls themselves
+Cost: People don't need to find and learn the filter controls themselves
 ```
 
 ![AI Navigator on the explorer page](/videos/ai-navigator-design.mp4 "On the explorer page, suggested questions appear as soon as the search box opens")
@@ -112,7 +107,9 @@ AI Navigator solved two problems we hadn't set out to fix.
 
 ### Multiple languages
 
-Support for more languages had sat on the organization's backlog. Because the AI understands questions in many languages, AI Navigator delivered it without a separate project.
+The organization knew the impact of providing multilingual support in our products, but leadership was deterred by the effort and time it would take to translate site content, and so the work sat in our backlog. 
+
+But because AI understands questions in many languages, the AI Navigator delivered it without needing a separate project.
 
 ### Voice navigation
 
@@ -120,4 +117,4 @@ Questions in plain language work just as well spoken aloud. With voice dictation
 
 ## Next Steps
 
-After a pilot on the Yolo County Commons site, AI Navigator rolled out to every Commons community, and the organization grew its AI strategy into a broader suite of features.
+After a pilot on the Yolo County Commons site, AI Navigator rolled out to every Commons community, and the organization planned to grow its AI strategy into a broader suite of features.

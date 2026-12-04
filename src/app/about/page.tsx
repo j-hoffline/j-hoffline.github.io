@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { getCaseStudies, getPage } from "@/lib/content";
 import { renderMarkdown } from "@/lib/markdown";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = { title: "About", alternates: { canonical: "/about/" } };
 
 /** href: link the row (projects with a case study page). */
 type Entry = { title: string; place: string; years?: string; href?: string };
@@ -74,7 +74,7 @@ export default function AboutPage() {
         {hasCv && (
           <section className="cv">
             <CvList label="Experience" entries={experience} />
-            <CvList label="Work / Case Studies" entries={projects} />
+            <CvList label="Work & Case Studies" entries={projects} />
             <CvList label="Education" entries={education} />
             <CvList label="Certificates & Training" entries={certificates} />
           </section>

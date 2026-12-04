@@ -13,12 +13,13 @@ Pushing to `main` deploys automatically through `.github/workflows/deploy.yml`.
 ## Where things live
 
 - `content/work/*.md` — one file per case study. Front matter holds the card and hero data; the body holds the sections.
-- `content/home.md`, `content/about.md`, `content/site.json` — home copy, about page, name and social links.
-- `src/app/globals.css` — all styling. **Design tokens are at the top**; change those before adding new CSS. A light theme overrides them under `:root[data-theme="light"]`, so new colors need a token with a light value too (never a hard-coded hex). The ❍ in the home hero (`ThemeToggle.tsx`, turns) and the ❑ in the footer (`PushThemeToggle.tsx`, presses in) are hidden theme switches; both use `src/lib/theme.ts`.
+- `content/home.md`, `content/about.md`, `content/site.json` — home copy, about page, name, social links and `redirects` (old URL → new URL for pages that aren't case studies, e.g. Squarespace's `/home`).
+- `src/app/globals.css` — all styling. **Design tokens are at the top**; change those before adding new CSS. A light theme overrides them under `:root[data-theme="light"]`, so new colors need a token with a light value too (never a hard-coded hex). The ❍ at the top of the home hero and every case study (`ThemeToggle.tsx`, turns) and the ❑ in the footer (`PushThemeToggle.tsx`, presses in) are hidden theme switches; both use `src/lib/theme.ts`.
 - `public/fonts/` — self-hosted fonts: FUNGIS (display headings, section numbers) and Poppins (body). No Google Fonts.
 - `public/images/` (WebP/JPEG) and `public/videos/` (silent MP4 + a same-named `.jpg` poster).
 - `src/components/CaseStudyView.tsx` — the single template every case study uses.
 - `src/components/MobileMenu.tsx` — menu button and full-screen menu below 760px. Its animation lives in the MOBILE MENU part of `globals.css`.
+- `src/components/BackToTop.tsx` — floating back-to-top button, shown while the header is out of view and hidden once the footer is in view. Styles in the BACK TO TOP part of `globals.css`.
 - `src/components/SocialIcon.tsx` — social icons (artwork from the Squarespace site). Each entry in `site.json` → `social` names its `icon`: linkedin, github, medium or behance.
 - Breakpoints: 760px (menu button ↔ full nav), 1024px (side-by-side content stacks below it) and 1100px (editorial two-column layout, heading pinned on the left). They're listed with the tokens in `globals.css`.
 - `src/lib/markdown.ts` — Markdown rendering and the custom blocks below.
@@ -27,11 +28,11 @@ Pushing to `main` deploys automatically through `.github/workflows/deploy.yml`.
 
 - Every `## Heading` becomes a numbered section (01, 02…) automatically. Never type the numbers.
 - `### Heading` is an uppercase sub-label inside a section.
-- `path:` in front matter is the page URL. Existing URLs match the old Squarespace site; don't change them, or links on the resume and LinkedIn break.
+- `path:` in front matter is the page URL: descriptive, lowercase, hyphenated (`/commons/police`). Never drop a URL that has been live: when a page moves, list its old URL in `redirectFrom: [/old-url]`, which builds a small page there that forwards to the new one (the resume, LinkedIn and bookmarks use the old Squarespace URLs). `src/app/sitemap.ts` lists current URLs only.
 - `draft: true` hides a page from the live site but shows it in `npm run dev`.
 - `page: false` lists a project on the home page without a link.
 - `featured: true` puts it in the Recent work cards; `order:` sorts the list.
-- `cover:` is the hero at the top of the case study; `card:` is the thumbnail on project cards (defaults to `cover`). Either can be an image or an `.mp4`. With neither, a filtered-view card shows the ❑ text art, which lightens on hover.
+- `cover:` is the hero at the top of the case study; `card:` is the thumbnail on project cards (defaults to `cover`). Either can be an image or an `.mp4`. A portrait card image (taller than wide, like a phone screenshot) is shown whole and centred on cards instead of cropped. With neither, a filtered-view card shows the ❑ text art, which lightens on hover.
 - Image with caption: `![alt text](/images/file.webp "Caption saying what to notice")`
 - Video: same syntax with an `.mp4` path. It plays silently on loop, with `/videos/name.jpg` as its poster.
 - Images on consecutive lines (no blank line between) sit side by side, e.g. before/after pairs or phone screens. Each column's width follows its image's shape, so they line up at the same height; captions stay under each. They stack below 1024px.
@@ -55,6 +56,19 @@ labels: Do | Don't        (optional; defaults to Do | Don't)
 Decision: What I chose
 Benefit: What it gained
 Cost: What it gave up
+```
+
+```ia                     (information architecture: a root, its groups, and their items)
+Police Data | 7 dimensions, 25 measures
+# Use of Force
+- Use of force incidents
+- Calls for service received (map)     ("(map)" adds a map pin)
+caption: Caption saying what to notice
+```
+
+```scroll                 (a tall screenshot in a fixed-height frame you scroll inside)
+/images/full-page.webp | Caption saying what to notice
+mobile: /images/full-page-mobile.webp   (optional; shown instead below 760px)
 ```
 
 ```logos                  (partner logos, one shared height, always in a row)
@@ -81,6 +95,6 @@ When editing or drafting case study copy, follow these:
 ## Guardrails
 
 - Keep it a static site: no server code, API routes, or features that need a Node server (GitHub Pages only serves files).
-- Keep URLs stable (see `path:` above).
+- Keep every live URL working (see `path:` and `redirectFrom` above).
 - Don't add dependencies without asking.
 - Never invent results, quotes or metrics. Ask Jonathan instead.

@@ -1,4 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+// Screen readers announce the title first, so say what happened.
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (

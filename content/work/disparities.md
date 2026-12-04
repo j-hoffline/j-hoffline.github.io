@@ -1,13 +1,16 @@
 ---
 title: "Designing Commons disparity charts, with every comparison written in plain language"
 headline: "Equipping users with insights about outcomes and representation"
-path: /commons-work-1-1
+path: /commons/disparities
+subtitle: "Commons disparity charts compare a county's case outcomes with its demographics, and write out every comparison as a plain sentence."
+# The old Squarespace URL, still linked from the resume and LinkedIn: it forwards here.
+redirectFrom: [/commons-work-1-1]
 tags: [Data Visualization, Mobile]
 year: 2024
 order: 11
 cover: /images/disparities-cover.webp
 coverAlt: "Illustration of a grid of people with one highlighted"
-card: /images/disparities-card.webp
+card: /images/disparities-card-chart.webp
 ---
 
 ## What do we know?
