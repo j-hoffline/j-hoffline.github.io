@@ -1,21 +1,21 @@
 ---
-title: "Designing Commons disparity charts, with every comparison written in plain language"
+title: "Designing Commons disproportionality charts, with every comparison written in plain language"
 headline: "Equipping users with insights about outcomes and representation"
-path: /commons/disparities
-subtitle: "Commons disparity charts compare a county's case outcomes with its demographics, and write out every comparison as a plain sentence."
-# The old Squarespace URL, still linked from the resume and LinkedIn: it forwards here.
-redirectFrom: [/commons-work-1-1]
-tags: [Data Visualization, Mobile]
+path: /commons/disproportionality
+subtitle: "New disproportionality charts in Commons compare a county's caseload with its demographics, and write out every comparison as a plain sentence. Designing for the new data showed us ways to improve disparity data as well."
+# Old URLs (Squarespace, still linked from the resume and LinkedIn, and the earlier /commons/disparities): they forward here.
+redirectFrom: [/commons-work-1-1, /commons/disparities]
+tags: [Data Visualization, Mobile, Research]
 year: 2024
 order: 11
-cover: /images/disparities-cover.webp
-coverAlt: "Illustration of a grid of people with one highlighted"
 card: /images/disparities-card-chart.webp
 ---
 
 ## What do we know?
 
-Research showed that people struggle to tell disparity and disproportionality apart, and that reading this data usually takes prior experience. Effective visuals need layers and context so people can dig into the details that matter most to them.
+Commons already had a disparity feature, which compares outcomes between groups. The main new work was disproportionality: how a group's share of case outcomes compares with its share of the county's population.
+
+Research showed that people struggle to tell disparity and disproportionality apart, and that reading this data usually takes data expertise. Effective visuals need layers and context so people can dig into the details that matter most to them.
 
 ## Design Priorities
 
