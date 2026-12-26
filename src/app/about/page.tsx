@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { getCaseStudies, getPage } from "@/lib/content";
+import { getHome, getPage } from "@/lib/content";
 import { renderMarkdown } from "@/lib/markdown";
 
 export const metadata: Metadata = { title: "About", alternates: { canonical: "/about/" } };
@@ -44,7 +44,7 @@ function Row({ entry: e }: { entry: Entry }) {
 
 /**
  * Experience, education and certificates come from the front matter of content/about.md.
- * Projects come from content/work/ (the same list as the home page), linked when they have a page.
+ * Skills come from content/home.md (the columns under "At a glance").
  */
 export default function AboutPage() {
   const { data, content } = getPage("about");
@@ -57,13 +57,9 @@ export default function AboutPage() {
   const certificates: Entry[] = (data.certificates ?? [])
     .filter((x: { name?: string }) => x?.name)
     .map((x: { name: string; issuer?: string; date?: string }) => ({ title: x.name, place: x.issuer ?? "", years: x.date }));
-  const projects: Entry[] = getCaseStudies().map((w) => ({
-    title: w.title,
-    place: w.tags.slice(0, 3).join(" • "),
-    years: w.year ? String(w.year) : w.launched?.match(/\d{4}/)?.[0],
-    href: w.page ? w.path + "/" : undefined,
-  }));
-  const hasCv = experience.length + education.length + certificates.length + projects.length > 0;
+  // Skills, tools and code: the same columns as the home page's "At a glance" (content/home.md).
+  const skills = getHome().columns;
+  const hasCv = experience.length + education.length + certificates.length + skills.length > 0;
 
   return (
     <div className="about wrap">
@@ -74,11 +70,31 @@ export default function AboutPage() {
         {hasCv && (
           <section className="cv">
             <CvList label="Experience" entries={experience} />
-            <CvList label="Work & Case Studies" entries={projects} />
             <CvList label="Education" entries={education} />
-            <CvList label="Certificates & Training" entries={certificates} />
+            <CvList label="Certificates" entries={certificates} />
+            {skills.length > 0 && (
+              <>
+                <h2 className="cv-sub">Skills</h2>
+                <div className="columns">
+                  {skills.map((c) => (
+                    <div key={c.title}>
+                      <h3>{c.title}</h3>
+                      <ul>
+                        {c.items.map((i) => (
+                          <li key={i}>{i}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
           </section>
         )}
+        <Link className="btn btn-outline cv-next" href="/#work">
+          See my work
+          <ArrowUpRight aria-hidden="true" strokeWidth={1.5} />
+        </Link>
       </div>
     </div>
   );

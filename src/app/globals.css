@@ -52,12 +52,12 @@
      Breakpoints (CSS can't read variables in media queries, so they're written out):
        760px   full nav replaces the menu button
        1024px  side-by-side blocks un-stack (about photo + text, galleries, do/don't, decision)
-       1100px  editorial layout: headings in a pinned left column, content on the right */
+       1100px  editorial layout: headings in a left column (pinned in case studies), content on the right */
   --max: 1440px;
   --read: 720px; /* line length for running text */
   --gutter: max(5vw, 20px);
   --radius: 6px;
-  --space-section: clamp(64px, 9vw, 144px);
+  --space-section: clamp(80px, 10.5vw, 168px);
   --split: minmax(0, 1fr) minmax(0, 2.4fr); /* editorial two-column grid */
   --split-gap: clamp(40px, 5vw, 80px);
 
@@ -97,6 +97,9 @@
    ========================================================================= */
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+/* In-page links (the Work link, skip link) glide to their target. data-scroll-behavior on <html>
+   (layout.tsx) tells Next.js to jump, not glide, when it resets the scroll on a page change. */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; background: var(--bg); color: var(--ink); font: var(--size-body)/1.75 var(--font); letter-spacing: 0.01em; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { color: var(--ink-hi); }
@@ -255,6 +258,10 @@ html.menu-open { overflow: hidden; }
 .card-media { position: relative; z-index: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); aspect-ratio: 4 / 3; min-height: 0; padding: 6%; background: var(--frame); border: 1px solid var(--line); border-radius: var(--radius);
   --s1: var(--accent-1); --s2: var(--accent-2); --s3: var(--accent-3); }
 .card-media > img, .card-media > video { display: block; position: relative; width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; object-fit: cover; border-radius: 4px; background: var(--bg); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease; }
+/* A card video's poster also sits behind it (CardMedia.tsx sets --poster), so if the video blanks
+   for a moment while it starts, the still shows through instead of the empty frame. */
+.card-media > video { background: var(--poster, none) center / cover no-repeat, var(--bg); }
+.card-media[data-portrait] > video { background-size: contain; }
 /* Portrait media (a phone screenshot): shown whole at the frame's full height, centred, so it reads as a phone screen. */
 .card-media[data-portrait] > img, .card-media[data-portrait] > video { width: auto; max-width: 100%; justify-self: center; object-fit: contain; border-radius: 10px; }
 /* On hover the media lifts a little, with a soft shadow under it. */
@@ -299,6 +306,10 @@ html.menu-open { overflow: hidden; }
 .tags { color: var(--muted); font-size: var(--size-small); margin: 0; }
 .btn { align-self: flex-start; margin-top: auto; padding: 10px 22px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 500; font-size: var(--size-small); transition: background-color 0.15s; }
 .btn:hover { background: var(--ink-hi); color: var(--bg); }
+/* Secondary button: outlined, with an optional icon after the label */
+.btn-outline { display: inline-flex; align-items: center; gap: 6px; background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); transition: background-color 0.15s, color 0.15s; }
+.btn-outline:hover { background: var(--ink-hi); color: var(--bg); box-shadow: inset 0 0 0 1px var(--ink-hi); }
+.btn-outline svg { width: 1.1em; height: 1.1em; flex-shrink: 0; }
 
 .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .row { border-bottom: 1px solid var(--line); }
@@ -309,6 +320,13 @@ html.menu-open { overflow: hidden; }
 .row > a:hover .row-arrow, .row > a:focus-visible .row-arrow { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .row-arrow { transition: opacity 0.18s ease; transform: none; } }
 .row-static .row-title { color: var(--muted); }
+/* Home "More projects": dividers only between rows, none above the first or below the last */
+.rows-inner { border-top: 0; }
+.rows-inner > .row:last-child { border-bottom: 0; }
+/* Every row as tall as the tallest (a title that wraps), with its content centred in the row */
+.rows-inner { display: grid; grid-auto-rows: 1fr; }
+.rows-inner > .row { display: flex; flex-direction: column; }
+.rows-inner > .row > a, .rows-inner > .row > div { flex: 1; align-items: center; }
 .row-year { flex-shrink: 0; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .draft-badge { display: inline-block; margin: -10px 0 14px; font-size: 13px; padding: 2px 8px; border-radius: 4px; background: #3a2d08; color: #f3d27a; }
 
@@ -349,7 +367,8 @@ html.menu-open { overflow: hidden; }
 
 .glance-text { font-size: 19px; max-width: 62ch; margin: 0 0 36px; }
 .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 32px; }
-.columns h3 { font-family: var(--font); font-weight: 500; letter-spacing: 0; font-size: 17px; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+/* Column headers: small caps like the About page's section labels (.cv-sub), but in the main text color over gray items. */
+.columns h3 { font-family: var(--font); font-weight: 500; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin: 0 0 12px; }
 .columns ul { list-style: none; margin: 0; padding: 0; color: var(--muted); font-size: var(--size-small); }
 .columns li { margin-bottom: 4px; }
 
@@ -357,7 +376,8 @@ html.menu-open { overflow: hidden; }
    CASE STUDY TEMPLATE
    ========================================================================= */
 .case-hero { padding-top: clamp(32px, 5vw, 72px); }
-.case-hero h1 { font-size: var(--size-h1); max-width: 20ch; margin: 0 0 24px; line-height: 1.06; }
+/* Same size and line length as the home intro, so the top of every page reads alike. */
+.case-hero h1 { font-size: var(--size-intro); max-width: 19em; margin: 0 0 24px; line-height: 1.2; }
 .case-hero .lede { font-size: clamp(19px, 1.5vw, 22px); }
 .case-hero .tags { margin-bottom: 28px; }
 .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(10em, 1fr)); gap: 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; margin: 0; max-width: var(--read); }
@@ -473,21 +493,30 @@ html.menu-open { overflow: hidden; }
    ABOUT
    ========================================================================= */
 .about { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; padding-top: clamp(48px, 8vw, 112px); }
-.about h1 { font-size: var(--size-h1); margin: 0 0 24px; }
+.about h1 { font-size: var(--size-intro); margin: 0 0 24px; line-height: 1.2; } /* same as the home intro and case study titles */
 .about-photo { border-radius: var(--radius); width: 100%; }
 .about .prose { font-size: 19px; max-width: 60ch; }
 
-/* Experience / education lists on the About page */
+/* Experience / education lists on the About page: laid out like a resume, with space between
+   entries instead of the divider lines the home page's rows use. */
 .cv { margin-top: clamp(48px, 6vw, 80px); }
+.cv .rows { display: grid; gap: 22px; border-top: 0; }
+.cv .row { border-bottom: 0; }
+.cv .row > a, .cv .row > div { padding: 0; }
+.cv .row-title { font-size: 17px; line-height: 1.5; }
+.cv .row-year { font-size: var(--size-small); }
 .cv-title { display: flex; flex-direction: column; gap: 2px; }
 .cv-place { color: var(--muted); font-size: var(--size-small); }
-.cv-sub { font-family: var(--font); font-weight: 500; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 44px 0 12px; }
+.cv-sub { font-family: var(--font); font-weight: 500; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: clamp(48px, 5vw, 64px) 0 20px; }
 .cv-sub:first-child { margin-top: 0; }
+/* "See my work": the page's closing step */
+.cv-next { margin-top: clamp(48px, 5vw, 64px); }
 
-/* Editorial layout: heading pinned in a narrow left column, content on the right */
+/* Editorial layout: heading in a narrow left column, content on the right */
 @media (min-width: 1100px) {
   .split, .case-section { display: grid; grid-template-columns: var(--split); gap: 0 var(--split-gap); align-items: start; }
-  .split > .block-h, .case-section .section-head { position: sticky; top: 32px; }
+  /* Case study headings stay pinned while their section scrolls; home and "More of my work" headings scroll away. */
+  .case-section .section-head { position: sticky; top: 32px; }
   .split > .block-h { margin-top: -0.15em; }
   .case-section h2 { font-size: clamp(24px, 2vw, 32px); }
   .glance-text { font-size: 22px; }

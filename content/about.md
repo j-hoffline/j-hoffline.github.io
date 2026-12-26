@@ -28,11 +28,11 @@ certificates:
   - name: Storytelling with Data
     issuer: IDEO
     date: Sep 2024
-  - name: Humane Technology
-    issuer: CHT
+  - name: Foundations of Humane Technology
+    issuer: Center for Humane Technology
     date: Jul 2023
   - name: Usability Testing
-    issuer: IxDF
+    issuer: Interaction Design Foundation
     date: Mar 2023
 ---
 
@@ -41,5 +41,3 @@ I'm a human-centric designer with a love for visual experimentation.
 I believe software is a powerful tool for creating change, but requires intention and care to fulfill its purpose.
 
 Like a true designer, I've worn many hats. I've shipped code, created brand identities, conducted user research, and I'm always looking to expand my skillset. I'm happiest on small teams where I can follow a problem wherever it leads and learn whatever it takes to solve it.
-
-Thanks for stopping by!

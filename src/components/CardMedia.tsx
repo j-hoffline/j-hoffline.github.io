@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Media from "./Media";
+import Media, { isVideo, posterFor } from "./Media";
 
 /**
  * A project card's image or video, with three shapes tucked behind it.
@@ -23,6 +23,17 @@ export default function CardMedia({ src, alt, className, portrait = false }: { s
       if (!still.matches) video.play().catch(() => {});
     };
     const pause = () => video.pause();
+    // Fetch the video once its card is close to the screen, so its first frame is ready
+    // before the first hover. Without this, the first play swaps the poster for a blank frame.
+    const near = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        video.preload = "auto";
+        near.disconnect();
+      },
+      { rootMargin: "300px" },
+    );
+    near.observe(card);
     const blur = (e: FocusEvent) => {
       if (!card.contains(e.relatedTarget as Node)) pause();
     };
@@ -31,6 +42,7 @@ export default function CardMedia({ src, alt, className, portrait = false }: { s
     card.addEventListener("focusin", play);
     card.addEventListener("focusout", blur);
     return () => {
+      near.disconnect();
       card.removeEventListener("pointerenter", play);
       card.removeEventListener("pointerleave", pause);
       card.removeEventListener("focusin", play);
@@ -39,7 +51,12 @@ export default function CardMedia({ src, alt, className, portrait = false }: { s
   }, [src]);
 
   return (
-    <div ref={wrap} className="card-media" data-portrait={portrait || undefined}>
+    <div
+      ref={wrap}
+      className="card-media"
+      data-portrait={portrait || undefined}
+      style={isVideo(src) ? ({ "--poster": `url("${posterFor(src)}")` } as React.CSSProperties) : undefined}
+    >
       <span className="card-shape card-shape-1" aria-hidden="true" />
       <span className="card-shape card-shape-2" aria-hidden="true" />
       <span className="card-shape card-shape-3" aria-hidden="true" />

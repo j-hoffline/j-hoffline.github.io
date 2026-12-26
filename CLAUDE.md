@@ -21,7 +21,7 @@ Pushing to `main` deploys automatically through `.github/workflows/deploy.yml`.
 - `src/components/MobileMenu.tsx` — menu button and full-screen menu below 760px. Its animation lives in the MOBILE MENU part of `globals.css`.
 - `src/components/BackToTop.tsx` — floating back-to-top button, shown while the header is out of view and hidden once the footer is in view. Styles in the BACK TO TOP part of `globals.css`.
 - `src/components/SocialIcon.tsx` — social icons (artwork from the Squarespace site). Each entry in `site.json` → `social` names its `icon`: linkedin, github, medium or behance.
-- Breakpoints: 760px (menu button ↔ full nav), 1024px (side-by-side content stacks below it) and 1100px (editorial two-column layout, heading pinned on the left). They're listed with the tokens in `globals.css`.
+- Breakpoints: 760px (menu button ↔ full nav), 1024px (side-by-side content stacks below it) and 1100px (editorial two-column layout: heading on the left, pinned in case study sections). They're listed with the tokens in `globals.css`.
 - `src/lib/markdown.ts` — Markdown rendering and the custom blocks below.
 
 ## Case study conventions

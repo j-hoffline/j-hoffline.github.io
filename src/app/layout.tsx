@@ -26,7 +26,7 @@ const savedTheme = `try{if(localStorage.getItem('theme')==='light')document.docu
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: savedTheme }} />
         {/* Fonts live in public/fonts (see the @font-face rules in globals.css). */}

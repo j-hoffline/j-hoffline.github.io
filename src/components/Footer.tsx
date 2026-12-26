@@ -15,7 +15,6 @@ export default function Footer({ site }: { site: Site }) {
               👋&#xFE0F;
             </span>
           </p>
-          <p>Let&apos;s connect!</p>
         </div>
         <p className="glyph footer-glyph">
           <PushThemeToggle glyph="❑" />

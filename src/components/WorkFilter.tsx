@@ -100,7 +100,7 @@ export default function WorkFilter({ work }: { work: WorkItem[] }) {
       {!active && (
         <section className="wrap block split">
           <h2 className="block-h">More projects</h2>
-          <ul className="rows">
+          <ul className="rows rows-inner">
             {rest.map((w) => (
               <ProjectRow key={w.id} work={w} />
             ))}

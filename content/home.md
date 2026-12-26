@@ -6,23 +6,22 @@ introGlyph: "❍"
 intro: "**I design and build tools that turn complex data into action.**"
 # Smaller gray line under the intro. Leave it empty ("") to hide it.
 subintro: "I'm Jonathan, a product designer and front-end engineer. I've spent four years making criminal justice data actionable for journalists, policymakers, and the public. I ship what I design, leading projects from discovery, through user research, to production code."
-glanceGlyph: "☇"
-glance: "I create insightful, intuitive experiences that connect brand, strategy and UI."
+glance: "I create insightful, intuitive experiences where brand, product strategy, and UI can all connect."
 columns:
-  - title: Skills
+  - title: Design
     items:
-      - UX and UI design
-      - User and usability research
-      - Information architecture
-      - Interaction design
-      - Data visualization
-      - AI UX and prototyping
-      - Design systems
-      - Visual design
-      - WCAG accessibility
-      - Product strategy
-      - Responsive and mobile design
-      - Cross-functional collaboration
+      - UX and UI Design
+      - User and Usability Research
+      - Information Architecture
+      - Interaction Design
+      - Data Visualization
+      - AI UX and Prototyping
+      - Design Systems
+      - Visual Design
+      - WCAG Accessibility
+      - Product Strategy
+      - Responsive and Mobile Design
+      - Cross-Functional Collaboration
   - title: Tools
     items:
       - Figma
